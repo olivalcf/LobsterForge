@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LobsterForge | OpenClaw Skill Builder</title>
+    <meta
+      name="description"
+      content="LobsterForge helps you build, generate, and install OpenClaw skills with AI in a simple step-by-step flow."
+    />
+    <meta name="keywords" content="OpenClaw, skill builder, OpenRouter, AI tooling, LobsterForge" />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="LobsterForge | OpenClaw Skill Builder" />
+    <meta
+      property="og:description"
+      content="Craft and install OpenClaw skills with guided forms, AI generation, and one-click exports."
+    />
+    <meta property="og:image" content="og-image.png" />
+    <meta property="og:image:alt" content="LobsterForge OpenClaw Skill Builder preview card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LobsterForge | OpenClaw Skill Builder" />
+    <meta
+      name="twitter:description"
+      content="Craft and install OpenClaw skills with guided forms, AI generation, and one-click exports."
+    />
+    <meta name="twitter:image" content="og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="backdrop-glow"></div>
+
+    <header class="hero" aria-label="LobsterForge Header">
+      <div class="hero-inner">
+        <div class="hero-logo" aria-hidden="true">🦞</div>
+        <div>
+          <h1>LobsterForge</h1>
+          <p class="tagline">Craft your claws, one skill at a time.</p>
+        </div>
+      </div>
+      <div class="waves" aria-hidden="true">
+        <span class="wave wave-one"></span>
+        <span class="wave wave-two"></span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Step 1: Connect AI</h2>
+        <details class="collapsible" open>
+          <summary>
+            OpenRouter Setup
+            <span class="tip" title="Needed only for the AI generation button.">?</span>
+          </summary>
+          <div class="api-grid">
+            <label class="field">
+              <span>
+                OpenRouter API Key
+                <span class="tip" title="Paste your key. It is saved only for this browser tab session.">?</span>
+              </span>
+              <input
+                id="apiKeyInput"
+                type="password"
+                placeholder="sk-or-..."
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span>
+                AI Model
+                <span class="tip" title="Default is a strong all-round model. Change if you want faster/cheaper.">?</span>
+              </span>
+              <select id="modelSelect" title="Choose which model OpenRouter should use.">
+                <option value="anthropic/claude-sonnet-4" selected>
+                  anthropic/claude-sonnet-4
+                </option>
+                <option value="openai/gpt-4o-mini">openai/gpt-4o-mini</option>
+                <option value="openai/gpt-4.1">openai/gpt-4.1</option>
+                <option value="google/gemini-2.0-flash-001">
+                  google/gemini-2.0-flash-001
+                </option>
+                <option value="meta-llama/llama-3.1-70b-instruct">
+                  meta-llama/llama-3.1-70b-instruct
+                </option>
+              </select>
+              <div class="model-picker-actions">
+                <button
+                  id="loadModelsBtn"
+                  type="button"
+                  class="secondary"
+                  title="Fetch the full available model list from OpenRouter."
+                >
+                  Load all available models
+                </button>
+                <small id="modelCatalogStatus" class="mini inline-mini">Showing default model list.</small>
+              </div>
+            </label>
+          </div>
+
+          <div class="api-actions">
+            <button
+              id="saveApiBtn"
+              type="button"
+              title="Store key for this tab session only and mark connection as active."
+            >
+              Use Key for Session
+            </button>
+            <button
+              id="clearApiBtn"
+              type="button"
+              class="ghost"
+              title="Remove key from this tab session immediately."
+            >
+              Clear Key
+            </button>
+            <span id="apiStatus" class="status disconnected">Not connected</span>
+          </div>
+
+          <p class="helper">
+            Your API key is kept in memory + <code>sessionStorage</code> only for this tab session.
+            It is never saved permanently.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Step 2: Fill Skill Info</h2>
+        <p class="helper quick-note">
+          Quick mode: fill <strong>Skill ID</strong>, <strong>What this skill does</strong>, and
+          <strong>Skill Instructions</strong>. Everything else is optional.
+        </p>
+
+        <form id="skillForm" novalidate>
+          <div class="form-grid two-col">
+            <label class="field">
+              <span>
+                Skill ID
+                <span class="tip" title="Simple unique ID, lowercase + hyphens only. Example: web-scraper-lite">?</span>
+              </span>
+              <input
+                id="skillName"
+                type="text"
+                placeholder="web-scraper-lite"
+                pattern="^[a-z]+(?:-[a-z0-9]+)*$"
+                required
+              />
+              <small id="skillNameError" class="error"></small>
+            </label>
+
+            <label class="field">
+              <span>
+                What this skill does
+                <span class="tip" title="One line in plain language.">?</span>
+              </span>
+              <input
+                id="description"
+                type="text"
+                placeholder="Looks up products and returns a short comparison"
+                required
+              />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>
+              Skill Instructions
+              <span
+                class="tip"
+                title="Describe how the agent should use the skill, with examples and edge cases."
+                >?</span
+              >
+            </span>
+            <textarea
+              id="skillInstructions"
+              rows="8"
+              placeholder="Explain what this skill should do, how to use each tool, expected inputs/outputs, and error handling..."
+            ></textarea>
+          </label>
+
+          <details class="advanced-block collapsible">
+            <summary>
+              Advanced fields (optional)
+              <span class="tip" title="Open this only if you need custom metadata, permissions, or tool definitions.">?</span>
+            </summary>
+
+            <div class="form-grid two-col">
+              <label class="field">
+                <span>
+                  Homepage URL
+                  <span class="tip" title="Public docs, repo, or support page for this skill.">?</span>
+                </span>
+                <input id="homepage" type="url" placeholder="https://example.com/skill" />
+              </label>
+
+              <label class="field">
+                <span>
+                  Emoji
+                  <span class="tip" title="Visual icon for the skill metadata (example: 🛠️).">?</span>
+                </span>
+                <input id="emoji" type="text" placeholder="🛠️" maxlength="4" />
+              </label>
+
+              <div class="field">
+                <span>
+                  Terminal tools needed
+                  <span class="tip" title="Commands this skill needs installed, like uv, node, jq.">?</span>
+                </span>
+                <div class="tag-input" data-field="requiredBinaries" data-placeholder="uv"></div>
+              </div>
+
+              <div class="field">
+                <span>
+                  Environment variables needed
+                  <span class="tip" title="Variables users must set, like GEMINI_API_KEY.">?</span>
+                </span>
+                <div
+                  class="tag-input"
+                  data-field="requiredEnvVars"
+                  data-placeholder="GEMINI_API_KEY"
+                ></div>
+              </div>
+
+              <div class="field">
+                <span>
+                  Required config paths
+                  <span class="tip" title="OpenClaw config keys your skill expects, e.g. browser.enabled.">?</span>
+                </span>
+                <div
+                  class="tag-input"
+                  data-field="requiredConfigPaths"
+                  data-placeholder="browser.enabled"
+                ></div>
+              </div>
+
+              <label class="field">
+                <span>
+                  Main API env var
+                  <span class="tip" title="Primary API key var for this skill.">?</span>
+                </span>
+                <input id="primaryEnvVar" type="text" placeholder="GEMINI_API_KEY" />
+              </label>
+
+              <div class="field">
+                <span>
+                  Permissions
+                  <span class="tip" title="Keep minimal. Example: network:api.example.com or files:read.">?</span>
+                </span>
+                <div class="tag-input" data-field="permissions" data-placeholder="files:read"></div>
+              </div>
+
+              <label class="field">
+                <span>
+                  OS restrictions
+                  <span class="tip" title="Optional: limit where this skill can run.">?</span>
+                </span>
+                <select id="osRestrictions" multiple size="3" title="Hold Ctrl/Cmd to select multiple options.">
+                  <option value="darwin">darwin</option>
+                  <option value="linux">linux</option>
+                  <option value="win32">win32</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="toggle-grid">
+              <label class="toggle-row" title="If on, users can call this skill directly.">
+                <input id="userInvocable" type="checkbox" checked />
+                <span>User can call it directly</span>
+              </label>
+
+              <label class="toggle-row" title="If on, the model will not invoke this skill automatically.">
+                <input id="disableModelInvocation" type="checkbox" />
+                <span>Disable model auto-call</span>
+              </label>
+
+              <label class="toggle-row" title="If on, this skill is safer when run in a sandbox.">
+                <input id="sandboxRecommended" type="checkbox" />
+                <span>Sandbox recommended</span>
+              </label>
+            </div>
+
+            <div class="tools-section">
+              <div class="tools-header">
+                <h3>
+                  Tool Definitions
+                  <span class="tip" title="Add each callable tool and its input parameters.">?</span>
+                </h3>
+                <button
+                  id="addToolBtn"
+                  type="button"
+                  class="secondary"
+                  title="Add another tool block to this skill."
+                >
+                  + Add Tool
+                </button>
+              </div>
+              <div id="toolsContainer" class="tools-container"></div>
+            </div>
+          </details>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Step 3: Generate Files</h2>
+        <p class="helper quick-note">Click one button at a time. Start with AI for SKILL.md.</p>
+        <div class="button-row">
+          <button
+            id="generateSkillBtn"
+            type="button"
+            class="accent large"
+            title="Send your form data to OpenRouter and generate a complete SKILL.md."
+          >
+            🦞 Generate with AI
+          </button>
+          <button
+            id="generateManifestBtn"
+            type="button"
+            class="secondary"
+            title="Create a manifest.json from your current form values."
+          >
+            🦞 Generate manifest.json
+          </button>
+          <button
+            id="generateIndexBtn"
+            type="button"
+            class="secondary"
+            title="Create starter JavaScript code for your tools."
+          >
+            🦞 Generate index.js skeleton
+          </button>
+        </div>
+        <p id="generationStatus" class="status-line" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2>Step 4: Edit, Copy, Download</h2>
+        <div class="button-row wrap">
+          <button
+            id="copySkillBtn"
+            type="button"
+            class="secondary"
+            title="Copy SKILL.md content to clipboard."
+          >
+            Copy to clipboard
+          </button>
+          <button
+            id="downloadSkillBtn"
+            type="button"
+            class="secondary"
+            title="Download SKILL.md as a file."
+          >
+            Download as SKILL.md
+          </button>
+          <button
+            id="downloadZipBtn"
+            type="button"
+            class="accent"
+            title="Download a full folder zip with SKILL.md, manifest.json, index.js, and README.md."
+          >
+            Download full skill folder as .zip
+          </button>
+        </div>
+
+        <div class="output-grid">
+          <article class="output-panel">
+            <h3>SKILL.md (editable)</h3>
+            <textarea
+              id="skillOutput"
+              rows="14"
+              placeholder="Generated SKILL.md will appear here..."
+            ></textarea>
+            <pre class="code-preview"><code id="skillPreview" class="language-markdown"></code></pre>
+          </article>
+
+          <article class="output-panel">
+            <h3>manifest.json (editable)</h3>
+            <textarea
+              id="manifestOutput"
+              rows="12"
+              placeholder="Generated manifest.json will appear here..."
+            ></textarea>
+            <pre class="code-preview"><code id="manifestPreview" class="language-json"></code></pre>
+          </article>
+
+          <article class="output-panel">
+            <h3>index.js (editable)</h3>
+            <textarea
+              id="indexOutput"
+              rows="12"
+              placeholder="Generated index.js skeleton will appear here..."
+            ></textarea>
+            <pre class="code-preview"><code id="indexPreview" class="language-javascript"></code></pre>
+          </article>
+
+          <article class="output-panel">
+            <h3>README.md (editable)</h3>
+            <textarea
+              id="readmeOutput"
+              rows="10"
+              placeholder="Generated README.md will appear here..."
+            ></textarea>
+            <pre class="code-preview"><code id="readmePreview" class="language-markdown"></code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Step 5: Install in OpenClaw</h2>
+        <p class="helper quick-note">
+          Choose chat or terminal. Commands use <code>$HOME/.openclaw/skills</code> by default.
+          If your setup uses another folder, replace that path.
+        </p>
+
+        <div class="install-grid">
+          <article class="install-panel">
+            <h3>
+              Option A: Chat Prompt
+              <span class="tip" title="Good if you prefer to let OpenClaw do the file operations.">?</span>
+            </h3>
+            <p class="mini">Paste this into your OpenClaw chat:</p>
+            <pre class="code-preview install-code"><code id="chatInstallPrompt" class="language-markdown"></code></pre>
+            <button
+              id="copyChatInstallBtn"
+              type="button"
+              class="secondary"
+              title="Copy the OpenClaw chat install prompt."
+            >
+              Copy chat prompt
+            </button>
+          </article>
+
+          <article class="install-panel">
+            <h3>
+              Option B: Terminal Commands
+              <span class="tip" title="Good if you want full control in your shell.">?</span>
+            </h3>
+            <p class="mini">If files are already in this folder:</p>
+            <pre class="code-preview install-code"><code id="terminalInstallCmd" class="language-bash"></code></pre>
+            <p class="mini">If you exported and downloaded a zip:</p>
+            <pre class="code-preview install-code"><code id="terminalZipInstallCmd" class="language-bash"></code></pre>
+            <button
+              id="copyTerminalInstallBtn"
+              type="button"
+              class="secondary"
+              title="Copy both terminal command blocks."
+            >
+              Copy terminal commands
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Built for OpenClaw skill authors.</footer>
+
+    <div id="uiLockOverlay" class="ui-lock-overlay" hidden role="status" aria-live="polite" aria-busy="true">
+      <div class="ui-lock-card">
+        <div class="ui-lock-head">
+          <span class="spinner" aria-hidden="true"></span>
+          <strong>Generating with AI</strong>
+        </div>
+        <p id="uiLockMessage" class="overlay-message">Preparing request...</p>
+        <div class="progress-track" aria-hidden="true">
+          <div id="overlayProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="overlayProgressText" class="mini overlay-progress-text">0%</p>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

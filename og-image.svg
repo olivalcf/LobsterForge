@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">LobsterForge - OpenClaw Skill Builder</title>
+  <desc id="desc">Craft your claws, one skill at a time.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e" />
+      <stop offset="100%" stop-color="#16213e" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e74c3c" />
+      <stop offset="100%" stop-color="#ff8c69" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <circle cx="940" cy="130" r="130" fill="#e74c3c" fill-opacity="0.16" />
+  <circle cx="1060" cy="80" r="72" fill="#f5e6ca" fill-opacity="0.14" />
+
+  <g transform="translate(90 120)">
+    <rect x="0" y="0" width="1020" height="390" rx="22" fill="#132241" fill-opacity="0.86" stroke="#f5e6ca" stroke-opacity="0.2" />
+    <text x="56" y="122" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="800" fill="#f5e6ca">🦞 LobsterForge</text>
+    <rect x="56" y="162" width="510" height="8" rx="999" fill="url(#accent)" />
+    <text x="56" y="228" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700" fill="#f5e6ca">OpenClaw Skill Builder</text>
+    <text x="56" y="292" font-family="Inter, Arial, sans-serif" font-size="34" fill="#f5e6ca" fill-opacity="0.92">Craft your claws, one skill at a time.</text>
+    <text x="56" y="356" font-family="Inter, Arial, sans-serif" font-size="27" fill="#ffb8a8">Generate SKILL.md, manifest.json, index.js, and install fast.</text>
+  </g>
+
+  <path d="M0 560 C170 530 280 610 450 570 C640 520 760 620 960 570 C1070 545 1130 560 1200 545 L1200 630 L0 630 Z" fill="#f5e6ca" fill-opacity="0.13" />
+</svg>
